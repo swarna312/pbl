@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EverBond — Connection, cherished.</title>
+  <meta
+    name="description"
+    content="Meaningful connections begin with a little kindness. EverBond brings old-age homes and compassionate volunteers together to create moments that matter."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Minimal Transparent Navigation Bar -->
+  <header class="site-nav" id="siteNav" aria-label="Primary Navigation">
+    <div class="nav-inner">
+      <a href="#home" class="brand" aria-label="EverBond Home">
+        <svg
+          class="brand-mark"
+          width="24"
+          height="24"
+          viewBox="0 0 28 28"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <circle cx="11.25" cy="14" r="7.25" stroke="currentColor" stroke-width="1.25" />
+          <circle cx="16.75" cy="14" r="7.25" stroke="#B8E6CF" stroke-width="1.25" stroke-opacity="0.9" />
+          <circle cx="14" cy="14" r="1.4" fill="#B8E6CF" />
+        </svg>
+        <span class="brand-name">EVERBOND</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Sections">
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#mission" class="nav-link">Our Mission</a>
+        <a href="#opportunities" class="nav-link">Opportunities</a>
+        <a href="#homes" class="nav-link">Our Homes</a>
+        <a href="#volunteers" class="nav-link">Volunteers</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-login" data-open-modal="login">Login</button>
+        <button type="button" class="btn-nav-cta" data-open-modal="get-started">Get Started</button>
+      </div>
+
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        id="mobileMenuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#mission" class="mobile-link">Our Mission</a>
+      <a href="#opportunities" class="mobile-link">Opportunities</a>
+      <a href="#homes" class="mobile-link">Our Homes</a>
+      <a href="#volunteers" class="mobile-link">Volunteers</a>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="nav-login" data-open-modal="login">Login</button>
+        <button type="button" class="btn-nav-cta" data-open-modal="get-started">Get Started</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Full-Screen Hero Section (Exact Reference Layout) -->
+    <section class="hero" id="home" aria-label="EverBond Hero">
+      <!-- Background Photograph with Load Zoom & Scroll Parallax -->
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-parallax" id="heroParallax">
+          <img
+            src="assets/hero-elderly.jpg"
+            alt="An elderly woman enjoying a serene, sunlit moment outdoors surrounded by deep greenery"
+            class="hero-photo"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-grade"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <!-- Foreground Exact Composition -->
+      <div class="hero-content">
+        <!-- Upper-Left Editorial Block -->
+        <div class="hero-upper">
+          <p class="hero-eyebrow reveal-fade" style="--delay: 0.28s">
+            Every moment matters.
+          </p>
+
+          <h1 class="hero-headline">
+            <span class="line-mask">
+              <span class="line-reveal" style="--delay: 0.40s">Growing older should never</span>
+            </span>
+            <span class="line-mask">
+              <span class="line-reveal" style="--delay: 0.52s">mean growing lonely.</span>
+            </span>
+          </h1>
+
+          <p class="hero-description reveal-fade" style="--delay: 0.68s">
+            Meaningful connections begin with a little kindness. EverBond brings old-age homes and
+            compassionate volunteers together to create moments that matter.
+          </p>
+
+          <div class="hero-actions reveal-fade" style="--delay: 0.82s">
+            <a href="#opportunities" class="btn btn-primary">
+              <span>Find Opportunities</span>
+            </a>
+            <button type="button" class="btn btn-secondary" data-open-modal="volunteer">
+              <span>Become a Volunteer</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Oversized Headline, Divider & 4 Labels -->
+        <div class="hero-bottom">
+          <div class="oversized-mask">
+            <p class="oversized-headline" aria-label="Connection, cherished.">
+              Connection, cherished.
+            </p>
+          </div>
+
+          <div class="hero-divider" aria-hidden="true"></div>
+
+          <ul class="hero-pillars" aria-label="EverBond Core Pillars">
+            <li class="pillar-item" style="--delay: 1.24s">
+              <span class="pillar-num">(01)</span>
+              <span class="pillar-label">companionship</span>
+            </li>
+            <li class="pillar-item" style="--delay: 1.32s">
+              <span class="pillar-num">(02)</span>
+              <span class="pillar-label">meaningful connections</span>
+            </li>
+            <li class="pillar-item" style="--delay: 1.40s">
+              <span class="pillar-num">(03)</span>
+              <span class="pillar-label">community care</span>
+            </li>
+            <li class="pillar-item" style="--delay: 1.48s">
+              <span class="pillar-num">(04)</span>
+              <span class="pillar-label">volunteering</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Restrained Dark-Teal Editorial Continuation Sections (for Scroll Parallax & Navigation) -->
+    <section class="editorial-section" id="mission" aria-labelledby="mission-heading">
+      <div class="section-container">
+        <div class="section-grid">
+          <div class="section-meta reveal-on-scroll">
+            <span class="section-index">(01) Our Mission</span>
+          </div>
+          <div class="section-body reveal-on-scroll">
+            <h2 class="section-title" id="mission-heading">
+              Restoring quiet dignity through genuine human presence.
+            </h2>
+            <p class="section-copy">
+              Across thousands of residences, elders hold lifetimes of wisdom, stories, and warmth
+              waiting to be shared. EverBond pairs local old-age homes with vetted, compassionate
+              volunteers for unhurried visits, afternoon walks, shared readings, and lasting
+              friendships.
+            </p>
+            <div class="metrics-row">
+              <div class="metric">
+                <span class="metric-value">140+</span>
+                <span class="metric-label">Partner old-age homes</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">4,800</span>
+                <span class="metric-label">Active companions</span>
+              </div>
+              <div class="metric">
+                <span class="metric-value">62k</span>
+                <span class="metric-label">Shared hours this year</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section editorial-section--alt" id="opportunities" aria-labelledby="opportunities-heading">
+      <div class="section-container">
+        <div class="section-header-row reveal-on-scroll">
+          <div>
+            <span class="section-index">(02) Opportunities</span>
+            <h2 class="section-title" id="opportunities-heading">
+              Simple ways to show up.
+            </h2>
+          </div>
+          <button type="button" class="btn btn-secondary" data-open-modal="volunteer">
+            <span>Apply as a Volunteer</span>
+          </button>
+        </div>
+
+        <div class="opportunity-list">
+          <article class="opportunity-row reveal-on-scroll">
+            <span class="opp-num">01</span>
+            <div class="opp-main">
+              <h3>Weekly Companionship Visits</h3>
+              <p>One quiet afternoon each week spent over tea, conversation, or a garden walk with a matched elder.</p>
+            </div>
+            <span class="opp-meta">2 hrs / week</span>
+            <button type="button" class="opp-action" data-open-modal="volunteer">Join</button>
+          </article>
+
+          <article class="opportunity-row reveal-on-scroll">
+            <span class="opp-num">02</span>
+            <div class="opp-main">
+              <h3>Reading &amp; Storytelling Circles</h3>
+              <p>Share classic literature, morning newspapers, or record cherished life memories with small residence groups.</p>
+            </div>
+            <span class="opp-meta">Flexible schedule</span>
+            <button type="button" class="opp-action" data-open-modal="volunteer">Join</button>
+          </article>
+
+          <article class="opportunity-row reveal-on-scroll">
+            <span class="opp-num">03</span>
+            <div class="opp-main">
+              <h3>Music, Art &amp; Botanical Mornings</h3>
+              <p>Host calm acoustic sessions, watercolour mornings, or patio gardening alongside residence care teams.</p>
+            </div>
+            <span class="opp-meta">Weekends</span>
+            <button type="button" class="opp-action" data-open-modal="volunteer">Join</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="homes" aria-labelledby="homes-heading">
+      <div class="section-container">
+        <div class="section-grid">
+          <div class="section-meta reveal-on-scroll">
+            <span class="section-index">(03) Our Homes</span>
+          </div>
+          <div class="section-body reveal-on-scroll">
+            <h2 class="section-title" id="homes-heading">
+              Thoughtfully partnered residences built on warmth and trust.
+            </h2>
+            <p class="section-copy">
+              Every residence in the EverBond network shares our commitment to emotional wellbeing.
+              Coordinators match volunteers by shared interests, spoken languages, and gentle
+              schedules so every visit feels natural, safe, and deeply welcoming.
+            </p>
+            <div class="homes-tags">
+              <span>Background-verified visits</span>
+              <span>Dedicated home coordinators</span>
+              <span>Thoughtful interest matching</span>
+              <span>Ongoing volunteer guidance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section editorial-section--alt" id="volunteers" aria-labelledby="volunteers-heading">
+      <div class="section-container">
+        <div class="volunteer-cta-band reveal-on-scroll">
+          <span class="section-index">(04) Volunteers</span>
+          <h2 class="section-title" id="volunteers-heading">
+            Give an hour. Change a season.
+          </h2>
+          <p class="section-copy">
+            No special background is required — only patience, empathy, and the willingness to
+            listen. Begin your journey with EverBond today.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-modal="volunteer">
+              <span>Become a Volunteer</span>
+            </button>
+            <button type="button" class="btn btn-secondary" data-open-modal="get-started">
+              <span>Partner Your Home</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">EVERBOND</span>
+        <span class="footer-tagline">Connection, cherished.</span>
+      </div>
+      <p class="footer-copy">&copy; 2026 EverBond. Bridging generations with kindness.</p>
+    </div>
+  </footer>
+
+  <!-- Minimal Modal for Login / Get Started / Volunteer -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close dialog">
+        &times;
+      </button>
+      <p class="modal-eyebrow" id="modalEyebrow">EverBond Community</p>
+      <h2 class="modal-title" id="modalTitle">Welcome back</h2>
+      <p class="modal-subtitle" id="modalSubtitle">
+        Sign in to view your upcoming visits and matched homes.
+      </p>
+
+      <form class="modal-form" id="modalForm">
+        <label class="field" id="nameField">
+          <span>Full Name</span>
+          <input type="text" name="name" placeholder="Eleanor Vance" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        </label>
+        <label class="field" id="roleField">
+          <span>I am joining as</span>
+          <select name="role">
+            <option value="volunteer">Compassionate Volunteer</option>
+            <option value="home">Old-Age Home Coordinator</option>
+            <option value="family">Family Member</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary modal-submit" id="modalSubmit">
+          Continue
+        </button>
+        <p class="modal-feedback" id="modalFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

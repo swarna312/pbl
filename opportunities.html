@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opportunities — EverBond</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D44679' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="opportunities">
+  <div id="appHeader"></div>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div>
+          <span class="eyebrow-pill">Live volunteer explorer</span>
+          <h1>Volunteer opportunities</h1>
+          <p>
+            Choose an activity that fits your schedule and strengths. Click any card to inspect full
+            residence details, coordinator info, and apply directly.
+          </p>
+        </div>
+        <a href="/volunteer" class="btn-plum-outline">Track my applications &rarr;</a>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="explorer-controls">
+          <div class="filter-bar" style="margin-bottom: 0;" role="tablist" aria-label="Filter by category">
+            <button type="button" class="filter-chip is-active" data-filter="All">All</button>
+            <button type="button" class="filter-chip" data-filter="Companionship">Companionship</button>
+            <button type="button" class="filter-chip" data-filter="Teaching">Teaching</button>
+            <button type="button" class="filter-chip" data-filter="Medical help">Medical help</button>
+            <button type="button" class="filter-chip" data-filter="Entertainment">Entertainment</button>
+            <button type="button" class="filter-chip" data-filter="Basic support">Basic support</button>
+          </div>
+
+          <div class="explorer-filters-right">
+            <label for="oppCityFilter" class="sr-only">Filter by city</label>
+            <select id="oppCityFilter" class="city-select">
+              <option value="All">All cities</option>
+            </select>
+
+            <label for="oppSearchInput" class="sr-only">Search opportunities</label>
+            <input
+              type="search"
+              id="oppSearchInput"
+              class="opp-search-input"
+              style="min-width: 240px;"
+              placeholder="Search role, city, or home..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <p class="directory-count" id="oppResultCount" style="margin: 0 0 18px;">Loading open opportunities...</p>
+
+        <div class="opp-grid" id="oppGrid" aria-live="polite">
+          <div class="opp-loading">Loading open volunteer opportunities...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Opportunity Detail + Application Modal -->
+  <div class="modal-backdrop" id="oppDetailModal" aria-hidden="true">
+    <div class="modal-dialog opp-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button type="button" class="modal-close" data-close-detail aria-label="Close dialog">&times;</button>
+      <p class="modal-eyebrow" id="detailCategory">Category</p>
+      <h2 class="modal-title" id="detailTitle">Role Title</h2>
+      <p class="modal-subtitle" id="detailDescription" style="margin-bottom: 12px;"></p>
+
+      <div class="opp-detail-meta">
+        <div><span>Partner Home</span><strong id="detailHomeName">—</strong></div>
+        <div><span>City &amp; Address</span><strong id="detailAddress">—</strong></div>
+        <div><span>Schedule</span><strong id="detailSchedule">—</strong></div>
+        <div><span>Spots Open</span><strong id="detailSpots">—</strong></div>
+        <div><span>Coordinator</span><strong id="detailCoordinator">—</strong></div>
+        <div><span>Weekly Time</span><strong id="detailHours">—</strong></div>
+      </div>
+
+      <hr class="opp-detail-divider" />
+
+      <h3 style="margin: 0 0 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; color: var(--plum-deep);">
+        Apply for this opportunity
+      </h3>
+
+      <form class="modal-form" id="applyForm">
+        <input type="hidden" name="opportunityId" id="applyOppIdInput" />
+
+        <div class="field-row">
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" name="name" id="applyNameInput" placeholder="Maya Sharma" required />
+          </label>
+          <label class="field">
+            <span>Email address</span>
+            <input type="email" name="email" id="applyEmailInput" placeholder="you@example.com" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Phone (optional)</span>
+            <input type="tel" name="phone" placeholder="+91 98201 00000" />
+          </label>
+          <label class="field">
+            <span>Preferred availability</span>
+            <input type="text" name="availability" value="Weekends · 2 hrs" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>A brief note for the coordinator</span>
+          <textarea
+            name="message"
+            rows="3"
+            placeholder="Share what you enjoy — tea chats, music, sketching, or tech coaching."
+          ></textarea>
+        </label>
+
+        <button type="submit" class="btn-glow-cta modal-submit" id="applySubmitBtn">
+          <span>Submit application</span>
+        </button>
+
+        <p class="form-status" id="applyStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="app-shell.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

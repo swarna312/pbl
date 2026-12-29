@@ -1,0 +1,13 @@
+{
+  "name": "everbond-platform",
+  "version": "1.0.0",
+  "description": "EverBond — Full-stack intergenerational companionship platform connecting old-age homes and compassionate volunteers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

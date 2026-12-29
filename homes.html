@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner Old-Age Homes — EverBond</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D44679' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="homes">
+  <div id="appHeader"></div>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div>
+          <span class="eyebrow-pill">Verified partner network</span>
+          <h1>Partner old-age homes</h1>
+          <p>
+            Every residence in EverBond is verified by our onboarding team and welcomes caring,
+            oriented volunteers at zero cost to non-profit homes.
+          </p>
+        </div>
+        <a href="#partnerFormSection" class="btn-glow-cta"><span>Partner your home</span></a>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <div class="directory-header">
+          <h3>Verified Residences</h3>
+          <span class="directory-count" id="homesCountLabel">Loading network...</span>
+        </div>
+
+        <div class="homes-grid" id="homesGrid">
+          <div class="opp-loading">Loading verified partner homes...</div>
+        </div>
+
+        <!-- Community Voices -->
+        <div style="margin-top: 52px;">
+          <div class="directory-header">
+            <h3>Voices from our community</h3>
+            <span class="directory-count">Real bonds built week after week</span>
+          </div>
+          <div class="stories-stack" id="storiesStack" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          </div>
+        </div>
+
+        <!-- Dedicated On-Page Partner Your Home Form -->
+        <section class="partner-form-section" id="partnerFormSection">
+          <div>
+            <span class="eyebrow-pill">Zero cost onboarding</span>
+            <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(1.6rem, 2.6vw, 2.2rem); color: var(--plum-deep);">
+              Invite verified volunteers into your residence.
+            </h2>
+            <p style="margin: 14px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--mauve-body);">
+              Submit your home details below. Once approved by an EverBond Admin Coordinator inside
+              the Coordinator Portal, your residence appears live in our verified directory above.
+            </p>
+            <ul class="homes-checks" style="grid-template-columns: 1fr;">
+              <li>ID-verified &amp; oriented volunteers</li>
+              <li>Full coordinator approval before visits</li>
+              <li>Live role publishing &amp; pause controls</li>
+              <li>Zero fees for non-profit residences</li>
+            </ul>
+          </div>
+
+          <div class="partner-form-card">
+            <h3 style="margin: 0 0 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; color: var(--plum-deep);">
+              Partnership Request Form
+            </h3>
+            <form class="modal-form" id="partnerForm">
+              <div class="field-row">
+                <label class="field">
+                  <span>Residence name</span>
+                  <input type="text" name="homeName" placeholder="Sunrise Senior Living" required />
+                </label>
+                <label class="field">
+                  <span>City</span>
+                  <input type="text" name="city" placeholder="Pune" required />
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>Coordinator name</span>
+                  <input type="text" name="contactName" placeholder="Dr. Neha Kulkarni" required />
+                </label>
+                <label class="field">
+                  <span>Contact email</span>
+                  <input type="email" name="contactEmail" placeholder="care@sunriseliving.org" required />
+                </label>
+              </div>
+              <div class="field-row">
+                <label class="field">
+                  <span>Phone</span>
+                  <input type="tel" name="phone" placeholder="+91 98201 00000" />
+                </label>
+                <label class="field">
+                  <span>Residents count</span>
+                  <input type="number" name="residentsCount" min="1" max="2000" value="35" required />
+                </label>
+              </div>
+              <label class="field">
+                <span>Primary volunteer needs</span>
+                <input type="text" name="primaryNeeds" placeholder="Companionship, Music mornings, Tech help" />
+              </label>
+              <label class="field">
+                <span>About your home</span>
+                <textarea name="notes" rows="3" placeholder="Visiting hours, atmosphere, or resident interests"></textarea>
+              </label>
+              <button type="submit" class="btn-glow-cta modal-submit" id="partnerSubmitBtn">
+                <span>Submit partnership request</span>
+              </button>
+              <p class="form-status" id="partnerStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="app-shell.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

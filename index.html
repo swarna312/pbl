@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EverBond — No one should grow old alone.</title>
+  <meta
+    name="description"
+    content="EverBond connects old-age homes with volunteers who have time, skills and care to share."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D44679' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <div id="appHeader"></div>
+
+  <main>
+    <!-- Signature Light-Pink Hero + Animated Dual-Tone Dot-Matrix Hands -->
+    <section class="hero" id="home" aria-label="EverBond Hero">
+      <div class="hero-ambient" aria-hidden="true"></div>
+
+      <div class="hero-top">
+        <h1 class="hero-headline">
+          <span class="headline-rose">No one should</span>
+          <span class="headline-plum">grow old alone.</span>
+        </h1>
+
+        <p class="hero-subtext">
+          EverBond connects old-age homes with volunteers<br />
+          who have time, skills and care to share.
+        </p>
+
+        <div class="hero-cta-wrap">
+          <a href="/opportunities" class="btn-glow-cta">
+            <span>Explore opportunities</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hands-stage" id="handsStage">
+        <canvas
+          id="dotMatrixCanvas"
+          class="hands-canvas"
+          role="img"
+          aria-label="Real-time animated dot-matrix art of an elderly hand in rose pink and a volunteer hand in deep plum gently reaching, touching, and holding one another"
+        ></canvas>
+      </div>
+
+      <nav class="hero-categories" aria-label="Care Categories">
+        <a href="/opportunities?category=Companionship" class="cat-link">Companionship</a>
+        <a href="/opportunities?category=Teaching" class="cat-link">Teaching</a>
+        <a href="/opportunities?category=Medical%20help" class="cat-link">Medical help</a>
+        <a href="/opportunities?category=Entertainment" class="cat-link">Entertainment</a>
+        <a href="/opportunities?category=Basic%20support" class="cat-link">Basic support</a>
+      </nav>
+    </section>
+
+    <!-- Compact Multi-Page Hub (Live Metrics + Direct Page Cards) -->
+    <section class="home-hub" aria-label="Explore EverBond">
+      <div class="container">
+        <div class="home-metrics-bar reveal-on-scroll">
+          <div class="home-metric-item">
+            <strong id="homeStatHomes">148+</strong>
+            <span>Verified old-age homes</span>
+          </div>
+          <div class="home-metric-item">
+            <strong id="homeStatVolunteers">5,200+</strong>
+            <span>Compassionate volunteers</span>
+          </div>
+          <div class="home-metric-item">
+            <strong id="homeStatHours">68,400</strong>
+            <span>Shared hours of care</span>
+          </div>
+          <div class="home-metric-item">
+            <strong id="homeStatOpen">6</strong>
+            <span>Open roles right now</span>
+          </div>
+        </div>
+
+        <div class="hub-grid reveal-on-scroll">
+          <a href="/opportunities" class="hub-card">
+            <span class="eyebrow-pill">For volunteers</span>
+            <h3>Browse Opportunities</h3>
+            <p>
+              Search and filter verified weekly visits by city and skill, inspect full role details,
+              and submit your application in under a minute.
+            </p>
+            <span class="hub-card-cta">Open Opportunities &rarr;</span>
+          </a>
+
+          <a href="/homes" class="hub-card">
+            <span class="eyebrow-pill">For old-age homes</span>
+            <h3>Partner Homes &amp; Stories</h3>
+            <p>
+              Meet our verified partner residences, read stories from coordinators and volunteers,
+              or register your residence at zero cost.
+            </p>
+            <span class="hub-card-cta">Explore Partner Homes &rarr;</span>
+          </a>
+
+          <a href="/coordinator" class="hub-card">
+            <span class="eyebrow-pill">Coordinator portal</span>
+            <h3>Manage &amp; Approve Visits</h3>
+            <p>
+              Dedicated workspace to track application stats, approve or reject volunteer requests,
+              pause or post roles, and verify new partner homes.
+            </p>
+            <span class="hub-card-cta">Go to Coordinator Portal &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="dot-matrix-hands.js"></script>
+  <script src="app-shell.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

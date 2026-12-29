@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coordinator Portal — EverBond</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D44679' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="coordinator">
+  <div id="appHeader"></div>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div>
+          <span class="eyebrow-pill">Coordinator / Admin Portal</span>
+          <h1>Coordinator dashboard</h1>
+          <p>
+            Dedicated workspace to review all volunteer applications, approve or reject requests,
+            manage live opportunities, and verify new partner old-age homes.
+          </p>
+        </div>
+        <a href="/opportunities" class="btn-plum-outline">View public explorer &rarr;</a>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <!-- Separate Coordinator Login View -->
+        <div class="portal-auth-wrap is-hidden" id="coordAuthView">
+          <p class="modal-eyebrow">Restricted Portal</p>
+          <h2 class="modal-title">Coordinator Login</h2>
+          <p class="modal-subtitle">
+            Sign in with a Coordinator or Admin account to review volunteer applications and manage
+            EverBond operations.
+          </p>
+
+          <form class="modal-form" id="coordAuthForm">
+            <label class="field">
+              <span>Coordinator email</span>
+              <input type="email" name="email" id="coordEmailInput" placeholder="coordinator@everbond.org" required autocomplete="email" />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" id="coordPasswordInput" placeholder="Enter coordinator password" required autocomplete="current-password" />
+            </label>
+
+            <button type="submit" class="btn-glow-cta modal-submit" id="coordAuthSubmitBtn">
+              <span>Sign in to Coordinator Dashboard</span>
+            </button>
+
+            <p class="form-status" id="coordAuthStatus" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="demo-accounts">
+            <span class="demo-label">Demo Coordinator / Admin credentials (All Homes):</span>
+            <div class="demo-creds-box">
+              <span><strong>Email:</strong> coordinator@everbond.org</span>
+              <span><strong>Password:</strong> Coordinator2026!</span>
+            </div>
+            <div class="demo-buttons">
+              <button type="button" class="demo-chip" data-fill-coord="admin">Fill Admin Coordinator (All Homes)</button>
+              <button type="button" class="demo-chip" data-fill-coord="home">Fill Ananya (Willowbrook Only)</button>
+            </div>
+            <a href="/volunteer" class="coord-switch-link">
+              Looking for Volunteer Sign in? Go to Volunteer Portal &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Full-Page Coordinator / Admin Workspace -->
+        <div class="portal-shell-card is-hidden" id="coordDashView">
+          <div class="portal-header">
+            <div>
+              <span class="role-badge" id="coordDashBadge">Admin · All Partner Homes</span>
+              <h2 id="coordDashTitle">Coordinator Dashboard</h2>
+              <p class="dash-email" id="coordDashMeta"></p>
+            </div>
+            <div class="portal-header-actions">
+              <button type="button" class="dash-mini-btn" id="coordRefreshBtn">Refresh</button>
+              <button type="button" class="btn-plum-outline" id="coordLogoutBtn">Sign out</button>
+            </div>
+          </div>
+
+          <!-- Workspace Tabs -->
+          <div class="workspace-tabs" role="tablist" aria-label="Coordinator workspace sections">
+            <button type="button" class="workspace-tab is-active" data-coord-tab="applications">Applications</button>
+            <button type="button" class="workspace-tab" data-coord-tab="opportunities">Opportunities</button>
+            <button type="button" class="workspace-tab is-hidden" id="coordPartnersTabBtn" data-coord-tab="partnerships">
+              Partnership Requests
+            </button>
+          </div>
+
+          <!-- TAB 1: APPLICATIONS -->
+          <section id="coordPaneApplications" style="display: flex; flex-direction: column; gap: 18px;">
+            <div class="coord-stats-grid" aria-label="Application statistics">
+              <article class="coord-stat-card">
+                <span class="coord-stat-label">Total Applications</span>
+                <strong class="coord-stat-value" id="coordStatTotal">0</strong>
+              </article>
+              <article class="coord-stat-card coord-stat-card--pending">
+                <span class="coord-stat-label">Pending</span>
+                <strong class="coord-stat-value" id="coordStatPending">0</strong>
+              </article>
+              <article class="coord-stat-card coord-stat-card--approved">
+                <span class="coord-stat-label">Approved</span>
+                <strong class="coord-stat-value" id="coordStatApproved">0</strong>
+              </article>
+              <article class="coord-stat-card coord-stat-card--rejected">
+                <span class="coord-stat-label">Rejected</span>
+                <strong class="coord-stat-value" id="coordStatRejected">0</strong>
+              </article>
+            </div>
+
+            <div class="coord-toolbar">
+              <div class="coord-filter-tabs" role="tablist" aria-label="Filter applications by status">
+                <button type="button" class="filter-chip is-active" data-coord-filter="all">All</button>
+                <button type="button" class="filter-chip" data-coord-filter="pending">Pending</button>
+                <button type="button" class="filter-chip" data-coord-filter="approved">Approved</button>
+                <button type="button" class="filter-chip" data-coord-filter="rejected">Rejected</button>
+              </div>
+              <input
+                type="search"
+                id="coordSearchInput"
+                class="opp-search-input coord-search-input"
+                placeholder="Search volunteer, activity, or home..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="coord-table-wrap">
+              <table class="coord-table">
+                <thead>
+                  <tr>
+                    <th>Volunteer</th>
+                    <th>Activity</th>
+                    <th>Applied Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="coordAppsTableBody">
+                  <tr>
+                    <td colspan="5" class="coord-empty-cell">Loading volunteer applications...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- TAB 2: MANAGE OPPORTUNITIES -->
+          <section id="coordPaneOpportunities" class="is-hidden" style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="post-opp-box coord-post-box">
+              <h4>Publish a New Volunteer Opportunity</h4>
+              <form class="modal-form" id="coordPostOppForm">
+                <div class="field-row">
+                  <label class="field">
+                    <span>Role title</span>
+                    <input type="text" name="title" placeholder="Sunday Morning Poetry &amp; Tea" required />
+                  </label>
+                  <label class="field">
+                    <span>Category</span>
+                    <select name="category" required>
+                      <option value="Companionship">Companionship</option>
+                      <option value="Teaching">Teaching</option>
+                      <option value="Medical help">Medical help</option>
+                      <option value="Entertainment">Entertainment</option>
+                      <option value="Basic support">Basic support</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Schedule</span>
+                    <input type="text" name="schedule" placeholder="Sundays · 10:00 AM – 12:00 PM" required />
+                  </label>
+                  <label class="field">
+                    <span>Open spots</span>
+                    <input type="number" name="spotsTotal" min="1" max="50" value="4" required />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Description</span>
+                  <textarea name="description" rows="2" placeholder="Describe how volunteers will brighten residents' day." required></textarea>
+                </label>
+                <button type="submit" class="btn-glow-cta modal-submit">
+                  <span>Publish live opportunity</span>
+                </button>
+                <p class="form-status" id="coordPostOppStatus" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="manage-grid" id="coordOppsList">
+              <div class="opp-loading">Loading opportunities...</div>
+            </div>
+          </section>
+
+          <!-- TAB 3: PARTNERSHIP REQUESTS (ADMIN ONLY) -->
+          <section id="coordPanePartnerships" class="is-hidden" style="display: flex; flex-direction: column; gap: 16px;">
+            <p class="dash-meta" style="margin: 0;">
+              Approve incoming old-age home requests below to publish them automatically on the
+              <a href="/homes" class="home-card-link">Partner Homes page</a>.
+            </p>
+            <div class="manage-grid" id="coordPartnersList">
+              <div class="opp-loading">Loading partnership requests...</div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="app-shell.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

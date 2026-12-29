@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How It Works — EverBond</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D44679' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="how-it-works">
+  <div id="appHeader"></div>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div>
+          <span class="eyebrow-pill">Why EverBond exists</span>
+          <h1>From first hello to a cherished friendship.</h1>
+          <p>
+            EverBond makes intergenerational volunteering simple, transparent, and safe — from
+            picking a local role to coordinator approval and weekly visits.
+          </p>
+        </div>
+        <a href="/opportunities" class="btn-glow-cta"><span>Find a role</span></a>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <!-- Live Impact Grid -->
+        <div class="impact-grid">
+          <article class="impact-card">
+            <span class="impact-num" id="statHomes">148+</span>
+            <h3>Verified Old-Age Homes</h3>
+            <p>Trusted partner residences with dedicated care coordinators welcoming volunteers.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-num" id="statVolunteers">5,200+</span>
+            <h3>Compassionate Volunteers</h3>
+            <p>Students, nurses, musicians, retirees, and neighbours giving 1–3 hours a week.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-num" id="statHours">68,400</span>
+            <h3>Shared Hours of Care</h3>
+            <p>Conversations, garden walks, storytelling circles, and gentle daily support.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-num" id="statBondRate">98%</span>
+            <h3>Lasting Bonds Formed</h3>
+            <p>Volunteers who return week after week to visit the same elder friend.</p>
+          </article>
+        </div>
+
+        <!-- 3-Step Journey -->
+        <div style="margin-top: 52px;">
+          <div class="directory-header">
+            <h3>The 3-step journey</h3>
+            <a href="/volunteer" class="home-card-link">Open Volunteer Portal &rarr;</a>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-badge">01</div>
+              <h3>Pick an opportunity &amp; apply</h3>
+              <p>
+                Browse open roles across verified homes by category or city. Submit your preferred
+                availability and note — your application is recorded immediately as Pending.
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-badge">02</div>
+              <h3>Coordinator review &amp; decision</h3>
+              <p>
+                The coordinator reviews your application in the Coordinator Portal and either
+                Approves your visit or Rejects it (automatically reopening the spot for others).
+              </p>
+            </article>
+            <article class="step-card">
+              <div class="step-badge">03</div>
+              <h3>Track status &amp; visit together</h3>
+              <p>
+                Check your Volunteer Dashboard anytime to see Pending, Approved, Rejected, or
+                Completed status in real time — and manage your visits effortlessly.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div style="margin-top: 56px;">
+          <div class="directory-header">
+            <h3>Frequently asked questions</h3>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>What happens right after I submit a volunteer application?</summary>
+              <p>
+                Your application is saved with status <strong>Pending</strong> and reserves one open
+                spot. A coordinator then reviews it from the Coordinator Portal and marks it
+                <strong>Approved</strong> or <strong>Rejected</strong>.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>Where do I see if my application was Approved or Rejected?</summary>
+              <p>
+                Sign in on the <a href="/volunteer" class="home-card-link">Volunteer Portal</a>
+                using the same email you applied with. Every status update from the coordinator
+                appears live on your dashboard.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>What if I applied as a guest before creating an account?</summary>
+              <p>
+                No problem — when you create an account using the exact same email address, EverBond
+                automatically links all of your earlier guest applications to your profile.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>How can an old-age home join EverBond?</summary>
+              <p>
+                Submit the form on the <a href="/homes#partnerFormSection" class="home-card-link">Partner Homes page</a>.
+                An Admin Coordinator can approve the request right inside the Coordinator Portal,
+                adding the residence to the live verified directory.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="app-shell.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>

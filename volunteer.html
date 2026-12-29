@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volunteer Portal — EverBond</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23D44679' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="volunteer">
+  <div id="appHeader"></div>
+
+  <main class="page-shell">
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <div>
+          <span class="eyebrow-pill">Volunteer portal</span>
+          <h1>Your visits &amp; applications</h1>
+          <p>
+            Sign in to view live application updates from coordinators, withdraw pending requests,
+            and manage your upcoming visits.
+          </p>
+        </div>
+        <a href="/opportunities" class="btn-plum-outline">Browse open roles &rarr;</a>
+      </div>
+    </section>
+
+    <section class="page-content">
+      <div class="container">
+        <!-- Auth View (shown when signed out) -->
+        <div class="portal-auth-wrap is-hidden" id="volAuthView">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab is-active" data-vol-tab="login">Sign in</button>
+            <button type="button" class="auth-tab" data-vol-tab="register">Create account</button>
+          </div>
+
+          <h2 class="modal-title" id="volAuthTitle">Welcome back</h2>
+          <p class="modal-subtitle" id="volAuthSubtitle">
+            Sign in to see whether your applications are Pending, Approved, or Rejected.
+          </p>
+
+          <form class="modal-form" id="volAuthForm">
+            <label class="field is-hidden" id="volNameField">
+              <span>Full name</span>
+              <input type="text" name="name" placeholder="Maya Sharma" autocomplete="name" />
+            </label>
+
+            <label class="field">
+              <span>Email address</span>
+              <input type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            </label>
+
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="At least 8 characters" required minlength="8" autocomplete="current-password" />
+            </label>
+
+            <div class="field-row is-hidden" id="volExtraFields">
+              <label class="field">
+                <span>I am joining as</span>
+                <select name="role">
+                  <option value="volunteer">Volunteer</option>
+                  <option value="home_coordinator">Old-Age Home Coordinator</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>City</span>
+                <input type="text" name="city" placeholder="Pune" />
+              </label>
+            </div>
+
+            <button type="submit" class="btn-glow-cta modal-submit" id="volAuthSubmitBtn">
+              <span>Sign in</span>
+            </button>
+
+            <p class="form-status" id="volAuthStatus" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="demo-accounts" id="volDemoBox">
+            <span class="demo-label">Demo volunteer account:</span>
+            <div class="demo-creds-box">
+              <span><strong>Email:</strong> maya@everbond.org</span>
+              <span><strong>Password:</strong> EverBond2026!</span>
+            </div>
+            <div class="demo-buttons">
+              <button type="button" class="demo-chip" id="fillVolDemoBtn">Fill Volunteer (Maya)</button>
+            </div>
+            <a href="/coordinator" class="coord-switch-link">
+              Are you a Coordinator / Admin? Open Coordinator Portal &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Full-Page Volunteer Dashboard (shown when signed in) -->
+        <div class="portal-shell-card is-hidden" id="volDashView">
+          <div class="portal-header">
+            <div>
+              <span class="role-badge" id="volRoleBadge">Volunteer</span>
+              <h2 id="volDashName">My Dashboard</h2>
+              <p class="dash-email" id="volDashMeta"></p>
+            </div>
+            <div class="portal-header-actions">
+              <a href="/opportunities" class="btn-glow-cta"><span>+ Apply to a role</span></a>
+              <a href="/coordinator" class="dash-mini-btn is-hidden" id="volJumpCoordBtn">Coordinator Portal</a>
+              <button type="button" class="btn-plum-outline" id="volLogoutBtn">Sign out</button>
+            </div>
+          </div>
+
+          <div class="coord-stats-grid" aria-label="Personal application statistics">
+            <article class="coord-stat-card">
+              <span class="coord-stat-label">Total Applications</span>
+              <strong class="coord-stat-value" id="volStatTotal">0</strong>
+            </article>
+            <article class="coord-stat-card coord-stat-card--pending">
+              <span class="coord-stat-label">Pending</span>
+              <strong class="coord-stat-value" id="volStatPending">0</strong>
+            </article>
+            <article class="coord-stat-card coord-stat-card--approved">
+              <span class="coord-stat-label">Approved</span>
+              <strong class="coord-stat-value" id="volStatApproved">0</strong>
+            </article>
+            <article class="coord-stat-card coord-stat-card--rejected">
+              <span class="coord-stat-label">Rejected</span>
+              <strong class="coord-stat-value" id="volStatRejected">0</strong>
+            </article>
+          </div>
+
+          <div class="coord-toolbar">
+            <div class="coord-filter-tabs" role="tablist" aria-label="Filter my applications">
+              <button type="button" class="filter-chip is-active" data-vol-filter="all">All</button>
+              <button type="button" class="filter-chip" data-vol-filter="pending">Pending</button>
+              <button type="button" class="filter-chip" data-vol-filter="approved">Approved</button>
+              <button type="button" class="filter-chip" data-vol-filter="rejected">Rejected</button>
+            </div>
+            <button type="button" class="dash-mini-btn" id="volRefreshBtn">Refresh</button>
+          </div>
+
+          <div class="volunteer-apps-grid" id="volAppsGrid">
+            <div class="opp-loading">Loading your applications...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="appFooter"></div>
+
+  <script src="app-shell.js"></script>
+  <script src="pages.js"></script>
+</body>
+</html>
